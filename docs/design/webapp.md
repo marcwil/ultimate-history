@@ -110,7 +110,7 @@ Rejected:
 
   | Layer | Modules | May import |
   |---|---|---|
-  | domain (pure) | `model`, `dates`, `references`, `codec`, `validation`, `changeset`, `cards`, `anki_edits`, `translations`, `localize` | domain, stdlib without I/O, `pydantic` |
+  | domain (pure) | `model`, `dates`, `references`, `codec`, `validation`, `changeset`, `draft` (changes of one person on top of the published notes), `cards`, `anki_edits`, `translations`, `localize` | domain, stdlib without I/O, `pydantic` |
   | adapters, lowest first | `index` (SQLite), `store` (files; builds the index) and `note_models` (Anki templates), `languages` (names and texts of the other decks), `crowdanki` (writes the deck), `sync`, `history` and `publish` (git), `feedback` and `drafts` (one SQLite file), `mail` (SMTP), `digest` (one mail for many messages), `api` with `auth` and `middleware` (HTTP), `cli` and `health` | domain, other adapters below them |
   | composition root | `app` | everything |
 

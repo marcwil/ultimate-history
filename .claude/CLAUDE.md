@@ -93,14 +93,5 @@ Exceptions: pure styling, refactors already covered by tests.
 
 - **Always** run Python scripts with `uv run <script>` (never with plain `python`)
 - **Always** format and lint code with `uv run ruff check --fix` and `uv run ruff format` before committing
-- **Always** write CSV files with these exact settings:
-  ```python
-  csv.DictWriter(
-      f,
-      fieldnames=fieldnames,
-      lineterminator="\n",
-      quoting=csv.QUOTE_ALL,
-      escapechar=None,
-      doublequote=True,
-  )
-  ```
+- Data files are written only through `uh.codec.encode` (see
+  [docs/design/webapp.md](../docs/design/webapp.md) section 5.2)

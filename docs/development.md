@@ -399,9 +399,9 @@ curl -s localhost:8765/api/query -H 'Content-Type: application/json' \
 
 Tables (SQLite, built from the data files; see `SCHEMA` in `uh/index.py`):
 
-- `note`: guid, type (person, event, qa, cloze), name, known_for, summary, date_start,
-  date_end, year_start, year_end, picture, picture_alt, question, answer, text, notes,
-  source_license, version
+- `note`: guid, type (person, event, qa, cloze, period), name, known_for, summary,
+  date_start, date_end, year_start, year_end, picture, picture_alt, question, answer, text,
+  notes, source_license, version
 - `relation`: source_guid, target_guid, description, important, one_way
 - `note_tag`: guid, tag
 - `tag`: name, description

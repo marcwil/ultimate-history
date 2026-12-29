@@ -1,12 +1,12 @@
 ---
 name: entity-manager
-description: Create and edit historical entities (persons, events, QA cards, cloze cards) through the local HTTP API of the app. Use when the user wants to add a new person, event, QA, or cloze, create relationships between entities, or explore existing entities to find related content.
+description: Create and edit historical entities (persons, events, periods, QA cards, cloze cards) through the local HTTP API of the app. Use when the user wants to add a new person, event, period, QA, or cloze, create relationships between entities, or explore existing entities to find related content.
 allowed-tools: Bash, Read, Grep, Glob
 ---
 
 # Entity Manager Skill
 
-Manage historical entities (persons, events, QA, cloze) through the HTTP API of the local app (design: `docs/design/webapp.md` section 6). Every change is validated and written to the JSON files in `src/data/` at once.
+Manage historical entities (persons, events, periods, QA, cloze) through the HTTP API of the local app (design: `docs/design/webapp.md` section 6). Every change is validated and written to the JSON files in `src/data/` at once.
 
 **Accuracy is fundamental.** Never invent facts, dates or relations. If in doubt, check Wikipedia or ask the user. Leave a field empty rather than guess. Cross-check everything you write.
 
@@ -27,7 +27,7 @@ If the port is taken by another checkout, pick another port. If `files_valid` is
 ## Reading
 
 ```bash
-curl -s "$API/api/notes?q=bismarck"      # id, guid, type, title, dates. Filters: type=person|event|qa|cloze, tag=UH::Region::Europe
+curl -s "$API/api/notes?q=bismarck"      # id, guid, type, title, dates. Filters: type=person|event|period|qa|cloze, tag=UH::Region::Europe
 curl -s "$API/api/notes/<id>"            # all fields, version, outgoing + incoming relations
 curl -s "$API/api/notes/<id>/candidates" # related candidates by time overlap and shared tags
 curl -s "$API/api/tags"                  # valid tags with usage counts
@@ -77,7 +77,7 @@ curl -s $API/api/changesets -H 'Content-Type: application/json' -d @"$TMPDIR/cs.
 
 The result has `created` (new GUIDs by `ref`), `relations` (with the `important` of each), `versions` and `inverse` (ops that undo the changeset).
 
-Fields: person `name`, `known_for`, `date_start`, `date_end`, `notes`, `source_license`. Event `name`, `summary`, `date_start`, `date_end`, `notes`, `source_license`. QA `question`, `answer`, `notes`, `source_license`. Cloze `text`, `notes`, `source_license`. `tags` is the full list. `update_note` and `delete_note` need the `version` (missing: `version_required`). `update_note` takes the `version` from the note you read, partial `fields`, and `tags` that replaces the whole list.
+Fields: person `name`, `known_for`, `date_start`, `date_end`, `notes`, `source_license`. Event and period `name`, `summary`, `date_start`, `date_end`, `notes`, `source_license`. QA `question`, `answer`, `notes`, `source_license`. Cloze `text`, `notes`, `source_license`. `tags` is the full list. `update_note` and `delete_note` need the `version` (missing: `version_required`). `update_note` takes the `version` from the note you read, partial `fields`, and `tags` that replaces the whole list.
 
 ### Translations (German `de`, Spanish `es`, European Portuguese `pt`)
 
