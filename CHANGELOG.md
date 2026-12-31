@@ -16,6 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Taiwanese nationalism
 - Chinese names in traditional characters with their romanizations, in the new notes and for Chiang Kai-shek
   and Sun Yat-sen
+### Fixed
+- The picture of Tycho Brahe no longer shows his name
 
 ## [0.6.0] - 2026-12-27
 
